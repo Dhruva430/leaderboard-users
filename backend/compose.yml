@@ -1,0 +1,22 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    networks:
+      - traefik-net
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.points-app.rule=Host(`points.shivang.tech`)"
+      - "traefik.http.routers.points-app.entrypoints=websecure"
+      - "traefik.http.routers.points-app.tls.certresolver=myresolver"
+      - "traefik.http.services.points-app.loadbalancer.server.port=9002"
+      - "traefik.http.routers.points-app.service=points-app"
+    env_file:
+      - .env
+    environment:
+      - PORT=9002
+
+networks:
+  traefik-net:
+    external: true
